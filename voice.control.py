@@ -1,46 +1,46 @@
 import speech_recognition as sr
 import pyautogui
 
-# Khởi tạo công cụ nghe
+# Initialize speech recognizer
 recognizer = sr.Recognizer()
 
 with sr.Microphone() as source:
-    print("Đang khử tiếng ồn nền... Vui lòng giữ im lặng 2 giây...")
+    print("Calibrating background noise... Please stay silent for 2 seconds...")
     recognizer.adjust_for_ambient_noise(source, duration=2)
     recognizer.energy_threshold = 150
-    recognizer.dynamic_energy_threshold = True  # AI tự động tăng/giảm độ nhạy theo âm lượng người dùng
-    print("🎤 Aura đã sẵn sàng! Hãy nói: ...")
-    print("🎤 Aura đã sẵn sàng! Hãy nói: 'click chuột', 'cuộn xuống', 'cuộn lên'. (Nói 'thoát' để dừng)")
+    recognizer.dynamic_energy_threshold = True  # AI automatically adjusts sensitivity to user volume
+    print("🎤 Aura is ready! Say: ...")
+    print("🎤 Aura is ready! Say: 'click', 'scroll down', 'scroll up'. (Say 'quit' to stop)")
 
     while True:
         try:
-            # Lắng nghe âm thanh từ mic
+            # Listen for audio from mic
             audio = recognizer.listen(source, timeout=5, phrase_time_limit=3)
-            
-            # Gửi lên Google API dịch thành tiếng Việt bản Free
-            command = recognizer.recognize_google(audio, language="vi-VN").lower()
-            print(f"👤 Bạn nói: {command}")
 
-            # ------ LOGIC THỰC THI LỆNH ------
-            if "click" in command or "nhấn" in command:
+            # Send to Google API for English transcription (free tier)
+            command = recognizer.recognize_google(audio, language="en-US").lower()
+            print(f"👤 You said: {command}")
+
+            # ------ COMMAND EXECUTION LOGIC ------
+            if "click" in command or "press" in command:
                 pyautogui.click()
-                print("💻 Đã click trái!")
-                
-            elif "cuộn xuống" in command or "xuống" in command:
-                pyautogui.scroll(-500) # Số âm là cuộn xuống (trên Mac có thể ngược lại tùy setting)
-                print("💻 Đã cuộn trang!")
-                
-            elif "cuộn lên" in command or "lên" in command:
+                print("💻 Left click executed!")
+
+            elif "scroll down" in command or "down" in command:
+                pyautogui.scroll(-500) # Negative = scroll down (may be reversed on Mac depending on settings)
+                print("💻 Scrolled down!")
+
+            elif "scroll up" in command or "up" in command:
                 pyautogui.scroll(500)
-                print("💻 Đã cuộn trang lên!")
-                
-            elif "thoát" in command or "tắt máy" in command:
-                print("👋 Aura đi ngủ đây. Tạm biệt!")
+                print("💻 Scrolled up!")
+
+            elif "quit" in command or "stop" in command:
+                print("👋 Aura going to sleep. Goodbye!")
                 break
 
         except sr.WaitTimeoutError:
-            pass # Không ai nói gì thì bỏ qua, chờ tiếp
+            pass # No speech, keep waiting
         except sr.UnknownValueError:
-            print("🤖 Aura: Mình nghe chưa rõ, bạn nói lại nhé.")
+            print("🤖 Aura: Didn't catch that, please repeat.")
         except Exception as e:
-            print(f"Lỗi: {e}")
+            print(f"Error: {e}")

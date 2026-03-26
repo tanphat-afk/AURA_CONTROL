@@ -351,36 +351,36 @@ The eye-gaze calibration (used by `main.py`) is critical for accuracy. Here's wh
 |--------|---------|----------|
 | Move cursor | Look at target area | Continuous |
 | Left click | Intentional blink | 0.15s – 0.60s |
-| Scroll up | Say "lên" (up) | — |
-| Scroll down | Say "xuống" (down) | — |
-| Click | Say "click" / "nhấn" | — |
+| Scroll up | Say "up" / "scroll up" | — |
+| Scroll down | Say "down" / "scroll down" | — |
+| Click | Say "click" / "press" | — |
 | Recalibrate | Say "calibrate" / Press `R` | — |
-| Quit | Say "thoát" / Press `Q` | — |
+| Quit | Say "quit" / Press `Q` | — |
 
 ---
 
 ## Voice Commands
 
-Voice recognition uses Google Speech-to-Text API (requires internet) with Vietnamese language (`vi-VN`).
+Voice recognition uses Google Speech-to-Text API (requires internet) with English language (`en-US`).
 
 ### Eye-Gaze Mode
 
-| Command (Vietnamese) | Action |
-|----------------------|--------|
-| "click" / "nhấn" / "kích" | Left click |
-| "lên" | Scroll up |
-| "xuống" | Scroll down |
-| "hiệu chỉnh" / "calibrate" | Reset and redo calibration |
-| "thoát" | Quit |
+| Command | Action |
+|---------|--------|
+| "click" / "press" | Left click |
+| "up" / "scroll up" | Scroll up |
+| "down" / "scroll down" | Scroll down |
+| "calibrate" | Reset and redo calibration |
+| "quit" | Quit |
 
 ### Hand-Gesture Mode
 
-| Command (Vietnamese) | Action |
-|----------------------|--------|
-| "click" / "nhấn" | Left click |
-| "nhanh" | Set smooth factor to 3 (faster cursor) |
-| "chậm" | Set smooth factor to 7 (smoother cursor) |
-| "thoát" / "tắt" | Quit |
+| Command | Action |
+|---------|--------|
+| "click" / "press" | Left click |
+| "fast" | Set smooth factor to 3 (faster cursor) |
+| "slow" | Set smooth factor to 7 (smoother cursor) |
+| "quit" / "stop" | Quit |
 
 > **Note:** Voice commands run in a separate daemon thread and do not block the main tracking loop.
 

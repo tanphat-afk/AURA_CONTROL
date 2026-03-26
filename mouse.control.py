@@ -2,10 +2,10 @@ import cv2
 import mediapipe as mp
 import pyautogui
 
-# Tắt tính năng an toàn tạm thời 
-pyautogui.FAILSAFE = False 
-# THẦN CHÚ CHỐNG LAG: Tắt độ trễ 0.1s mặc định của PyAutoGUI
-pyautogui.PAUSE = 0 
+# Temporarily disable failsafe
+pyautogui.FAILSAFE = False
+# ANTI-LAG TRICK: Disable PyAutoGUI's default 0.1s delay
+pyautogui.PAUSE = 0
 
 mp_hands = mp.solutions.hands
 hands = mp_hands.Hands(max_num_hands=1, min_detection_confidence=0.7)
@@ -13,14 +13,14 @@ mp_draw = mp.solutions.drawing_utils
 
 screen_w, screen_h = pyautogui.size()
 
-# BIẾN LÀM MƯỢT (SMOOTHING VARIABLES)
+# SMOOTHING VARIABLES
 prev_x, prev_y = 0, 0
 curr_x, curr_y = 0, 0
-smooth_factor = 5 # Độ mượt (Từ 3 đến 7. Càng cao chuột càng mượt nhưng sẽ trễ nhẹ)
+smooth_factor = 5 # Smoothing level (3 to 7. Higher = smoother but slightly more lag)
 
 cap = cv2.VideoCapture(0)
 
-print("🚀 AuraControl V2: Đã kích hoạt chống rung và giảm trễ!")
+print("🚀 AuraControl V2: Anti-jitter and lag reduction active!")
 
 while cap.isOpened():
     success, img = cap.read()
@@ -34,22 +34,22 @@ while cap.isOpened():
     if results.multi_hand_landmarks:
         for hand_landmarks in results.multi_hand_landmarks:
             mp_draw.draw_landmarks(img, hand_landmarks, mp_hands.HAND_CONNECTIONS)
-            
+
             index_finger = hand_landmarks.landmark[8]
-            
-            # Tọa độ ĐÍCH mà ngón tay đang chỉ tới
+
+            # TARGET coordinates where the finger is pointing
             target_x = int(index_finger.x * screen_w)
             target_y = int(index_finger.y * screen_h)
-            
-            # THUẬT TOÁN LÀM MƯỢT (Trung bình động)
-            # Thay vì nhảy bùm tới đích, chuột sẽ lướt mượt mà từ điểm cũ tới điểm mới
+
+            # SMOOTHING ALGORITHM (Moving average)
+            # Instead of jumping directly to target, cursor glides smoothly from old to new position
             curr_x = prev_x + (target_x - prev_x) / smooth_factor
             curr_y = prev_y + (target_y - prev_y) / smooth_factor
-            
-            # Di chuyển chuột bằng tọa độ đã làm mượt
+
+            # Move cursor to smoothed coordinates
             pyautogui.moveTo(curr_x, curr_y)
-            
-            # Cập nhật lại vị trí cũ cho vòng lặp tiếp theo
+
+            # Update previous position for next iteration
             prev_x, prev_y = curr_x, curr_y
 
     cv2.imshow("AuraControl - Mouse Controller V2", img)

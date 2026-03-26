@@ -1,13 +1,13 @@
 import cv2
 import pyautogui
-from gaze_tracking import GazeTracking # Import thư viện mới
+from gaze_tracking import GazeTracking # Import gaze tracking library
 
 gaze = GazeTracking()
 pyautogui.FAILSAFE = False
 
 cap = cv2.VideoCapture(0)
 
-# Cấu hình làm mượt (Smoothing)
+# Smoothing configuration
 smooth_factor = 8
 prev_x, prev_y = 0, 0
 screen_w, screen_h = pyautogui.size()
@@ -19,31 +19,31 @@ while True:
     if not success:
         break
 
-    # Gửi frame vào thư viện để phân tích
+    # Send frame to library for analysis
     gaze.refresh(frame)
-    
-    # Lấy frame đã được vẽ các điểm landmark để hiển thị (tùy chọn)
+
+    # Get annotated frame with landmarks drawn (optional display)
     frame = gaze.annotated_frame()
-    
-    # Lấy tọa độ hướng nhìn (giá trị từ 0 đến 1)
-    # Thư viện này trả về tỷ lệ vị trí con ngươi trong mắt
-    ratio_x = gaze.horizontal_ratio() # 0: Cực trái, 1: Cực phải
-    ratio_y = gaze.vertical_ratio()   # 0: Cực trên, 1: Cực dưới
+
+    # Get gaze direction coordinates (values from 0 to 1)
+    # This library returns the pupil position ratio within the eye
+    ratio_x = gaze.horizontal_ratio() # 0: far left, 1: far right
+    ratio_y = gaze.vertical_ratio()   # 0: far top, 1: far bottom
 
     if ratio_x and ratio_y:
-        # Chuyển đổi tỷ lệ thành tọa độ màn hình
-        # Lưu ý: Bạn có thể cần điều chỉnh dải ratio (vd: từ 0.3-0.7) để chuột đi hết màn hình
+        # Convert ratio to screen coordinates
+        # Note: you may need to adjust the ratio range (e.g., 0.3–0.7) to cover the full screen
         target_x = ratio_x * screen_w
         target_y = ratio_y * screen_h
 
-        # Làm mượt chuyển động
+        # Smooth the movement
         curr_x = prev_x + (target_x - prev_x) / smooth_factor
         curr_y = prev_y + (target_y - prev_y) / smooth_factor
-        
+
         pyautogui.moveTo(curr_x, curr_y)
         prev_x, prev_y = curr_x, curr_y
 
-    # Hiển thị text trạng thái lên màn hình web-cam
+    # Display status text on webcam window
     text = ""
     if gaze.is_blinking(): text = "Blinking"
     elif gaze.is_right(): text = "Looking right"

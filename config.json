@@ -1,0 +1,60 @@
+{
+  "mode": "hand",
+  "smooth_factor": 5,
+  "camera_index": 0,
+
+  "pinch_threshold": 0.055,
+  "double_click_window": 0.38,
+  "after_click_cooldown": 0.55,
+
+  "right_click_threshold": 0.055,
+  "right_click_cooldown": 0.6,
+
+  "scroll_speed_scale": 600,
+  "scroll_deadzone": 0.015,
+  "scroll_interval": 0.04,
+  "triple_pinch_window": 0.8,
+
+  "zoom_deadzone": 0.03,
+  "zoom_speed_scale": 8,
+  "zoom_interval": 0.06,
+
+  "screenshot_hold_time": 1.5,
+  "screenshot_cooldown": 2.0,
+
+  "alttab_yaw_thresh": 12.0,
+  "alttab_tab_interval": 0.5,
+  "alttab_timeout": 5.0,
+
+  "volume_hold_time": 1.0,
+  "volume_update_interval": 0.08,
+  "volume_long_pinch_time": 2.0,
+
+  "cam_margin_x_min": 0.15,
+  "cam_margin_x_max": 0.85,
+  "cam_margin_y_min": 0.10,
+  "cam_margin_y_max": 0.85,
+
+  "ear_threshold": 0.20,
+  "blink_min_duration": 0.15,
+  "blink_max_duration": 0.60,
+  "blink_click_cooldown": 1.20,
+
+  "calib_samples_per_point": 45,
+  "calib_discard_first_n": 20,
+
+  "voice_enabled": true,
+  "voice_language": "vi-VN",
+  "voice_energy_threshold": 300,
+
+  "enable_pinch_click": true,
+  "enable_right_click": true,
+  "enable_scroll": true,
+  "enable_zoom": true,
+  "enable_screenshot": true,
+  "enable_alttab": true,
+  "enable_volume": true,
+  "enable_blink_click": true,
+
+  "shortcut_toggle": "ctrl+shift+a"
+}
