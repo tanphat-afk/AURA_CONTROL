@@ -198,7 +198,7 @@ aura_core.py
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/AuraControl.git
+git clone https://github.com/EthanCao-tanphat/AuraControl.git
 cd AuraControl
 ```
 
