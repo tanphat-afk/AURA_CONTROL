@@ -198,8 +198,8 @@ aura_core.py
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/EthanCao-tanphat/AuraControl.git
-cd AuraControl
+git clone https://github.com/EthanCao-tanphat/AURA_CONTROL
+cd AURA_CONTROL
 ```
 
 ### 2. Create a virtual environment (recommended)
